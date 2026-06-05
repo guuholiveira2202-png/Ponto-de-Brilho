@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ponto de Brilho | Lava Rápido </title>
+
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0b0f14;
+            --card: #131b24;
+            --blue: #00A8FF;
+            --blue2: #4FC3FF;
+            --white: #ffffff;
+            --gray: #b7c0cc;
+            --transition: 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(11, 15, 20, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--blue);
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--blue);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: 
+                linear-gradient(rgba(11, 15, 20, 0.8), rgba(11, 15, 20, 0.9)),
+                url('https://scontent-gru2-2.xx.fbcdn.net/v/t1.15752-9/716169914_1788305699211054_9073293691251218888_n.png?stp=dst-png_s960x960&_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_ohc=80Ey2ovH2nsQ7kNvwGPChPT&_nc_oc=Adq7ArIIZjRolDPM9HBxRD_TGSVzr0Twq9TdAHlFVJUjIAhKhUrlZeAukb9Tm8v2wTM&_nc_zt=23&_nc_ht=scontent-gru2-2.xx&_nc_ss=7b6a8&oh=03_Q7cD5gG28WAQgRv_qAfgKUu8qmO59qcz79B8f1fLDT7UKvkXOA&oe=6A4A7FE6');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax */
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content span {
+            color: var(--blue);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 35px;
+            background: linear-gradient(135deg, var(--blue), var(--blue2));
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 168, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 168, 255, 0.5);
+        }
+
+        /* STATS */
+        .stats {
+            padding: 60px 8%;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+            background: var(--card);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat i {
+            font-size: 2rem;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .stat h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+
+        .stat p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--blue);
+            bottom: -10px;
+            left: 25%;
+            border-radius: 5px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(19, 27, 36, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--blue2));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(19, 27, 36, 0.9);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 168, 255, 0.3);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: var(--blue2);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background: var(--card);
+            padding: 100px 8%;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: var(--bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .testimonial:hover {
+            border-color: var(--blue);
+            transform: scale(1.02);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .testimonial p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial strong {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 100px 8%;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: var(--card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 18px 18px 18px 50px;
+            background: var(--bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+            resize: none;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.2);
+        }
+
+        input:focus + i, textarea:focus + i {
+            color: var(--blue);
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--blue), var(--blue2));
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 168, 255, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--card);
+            color: var(--gray);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer span {
+            color: var(--blue);
+        }
+
+        /* WHATSAPP */
+        .whatsapp {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1) rotate(-10deg);
+            background: #20b858;
+        }
+
+        /* RESPONSIVO */
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero {
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+            }
+
+            .stats {
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-car-sparkles"></i>
+            Ponto de <span>Brilho</span>
+        </div>
+
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span>Lava Rápido </span>
+            <h1>Seu carro brilhando como novo.</h1>
+            <p>Lavagem profissional, enceramento, higienização interna e acabamento com produtos de alta performance.</p>
+            <a href="#contato" class="btn">
+                Agendar Horário <i class="fa-regular fa-calendar-check"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <i class="fa-solid fa-car"></i>
+            <h2>200+</h2>
+            <p>Carros Lavados</p>
+        </div>
+        <div class="stat">
+            <i class="fa-solid fa-star"></i>
+            <h2>4.9</h2>
+            <p>Avaliação Média</p>
+        </div>
+        <div class="stat">
+            <i class="fa-solid fa-face-smile"></i>
+            <h2>100%</h2>
+            <p>Clientes Satisfeitos</p>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="section-title">
+            <h2>Nossos Serviços</h2>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>Lavagem Simples</h3>
+                <p>Limpeza externa completa, remoção de sujeiras pesadas e secagem rápida.</p>
+                <div class="price">R$ 40</div>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-spray-can-sparkles"></i>
+                <h3>Lavagem Completa</h3>
+                <p>Limpeza detalhada da parte interna e externa, incluindo aspiração e painel.</p>
+                <div class="price">R$ 80</div>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Lavagem Premium</h3>
+                <p>Lavagem completa + enceramento cristalizador e hidratação de bancos.</p>
+                <div class="price">R$ 150</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="depoimentos">
+        <div class="section-title">
+            <h2>O que dizem sobre nós</h2>
+        </div>
+
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"Meu carro ficou impecável. O cuidado com os detalhes e o atendimento excelente me conquistaram."</p>
+                <strong><i class="fa-solid fa-circle-user"></i> João Silva</strong>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"Melhor lava-rápido da região. O serviço premium com cera deixou a pintura do meu carro parecendo um espelho."</p>
+                <strong><i class="fa-solid fa-circle-user"></i> Maria Souza</strong>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"Serviço rápido, transparente e muito caprichado. Ganharam um cliente fiel com certeza."</p>
+                <strong><i class="fa-solid fa-circle-user"></i> Carlos Lima</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contato">
+        <div class="section-title">
+            <h2>Agende Agora</h2>
+        </div>
+
+        <form>
+            <div class="input-group">
+                <input type="text" placeholder="Seu Nome Completo" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" placeholder="Seu WhatsApp" required>
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <div class="input-group">
+                <select style="width: 100%; padding: 18px 18px 18px 50px; background: var(--bg); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; color: var(--gray); font-size: 1rem; cursor: pointer; outline: none; appearance: none;">
+                    <option value="" disabled selected>Selecione o Serviço</option>
+                    <option value="simples">Lavagem Simples</option>
+                    <option value="completa">Lavagem Completa</option>
+                    <option value="premium">Lavagem Premium</option>
+                </select>
+                <i class="fa-solid fa-list"></i>
+            </div>
+
+            <button type="submit">
+                Solicitar Agendamento <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Ponto de <span>Brilho</span> • Todos os direitos reservados</p>
+    </footer>
+
+    <!-- Ícone WhatsApp Animado -->
+    <a class="whatsapp" href="https://wa.me/5511930862733" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
